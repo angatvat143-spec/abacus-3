@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Abacus4You — Math Mastery Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════ LOADER ═══════════════ -->
+<div id="loader" class="loader-screen">
+  <div class="loader-logo">Abacus<span>4You</span></div>
+  <div class="loader-ring"></div>
+  <div class="loader-tagline">Math Mastery Platform</div>
+</div>
+
+<!-- ═══════════════ TOP HEADER ═══════════════ -->
+<header class="top-header" id="topHeader">
+  <div class="logo" onclick="showPage('home')">Abacus<span>4You</span></div>
+  <div class="header-right">
+    <!-- Day/Night Toggle -->
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">
+      <div class="tt-track">
+        <div class="tt-stars"><span></span><span></span><span></span><span></span></div>
+        <div class="tt-clouds"><span></span><span></span></div>
+        <div class="tt-thumb"></div>
+      </div>
+    </div>
+    <button class="btn-join" onclick="openModal('regModal')">Join Free</button>
+    <button class="btn-admin-trigger" onclick="openModal('adminLoginModal')" title="Admin">⚙</button>
+  </div>
+</header>
+
+<!-- ═══════════════ APP BODY ═══════════════ -->
+<div class="app-body">
+
+<!-- ══════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════ -->
+<section class="page active" id="page-home">
+<div class="page-scroll">
+
+  <!-- Greeting -->
+  <div class="home-greeting">
+    <h2>Hey, <span id="greetName">Champion</span>! 👋</h2>
+    <p id="greetDate">Ready to master numbers today?</p>
+  </div>
+
+  <!-- Hero Stats Card -->
+  <div class="hero-stats-card">
+    <div class="hsc-left">
+      <div class="hsc-emoji">🧮</div>
+      <div class="hsc-label">Your Level</div>
+      <div class="hsc-level" id="heroLevel">Beginner</div>
+    </div>
+    <div class="hsc-right">
+      <div class="hsc-score" id="heroScore">0</div>
+      <div class="hsc-score-label">Total Points</div>
+    </div>
+    <div class="hsc-grid">
+      <div class="hsc-stat"><span class="hsc-sv" id="heroAcc">0%</span><span class="hsc-sk">Accuracy</span></div>
+      <div class="hsc-stat"><span class="hsc-sv" id="heroQs">0</span><span class="hsc-sk">Questions</span></div>
+      <div class="hsc-stat"><span class="hsc-sv" id="heroComps">0</span><span class="hsc-sk">Comps</span></div>
+      <div class="hsc-stat"><span class="hsc-sv" id="heroRank">—</span><span class="hsc-sk">Best Rank</span></div>
+    </div>
+  </div>
+
+  <!-- Live Competition Alert -->
+  <div class="comp-alert" id="compAlert" style="display:none">
+    <div class="ca-pulse"></div>
+    <div class="ca-content">
+      <div class="ca-title">🏆 Competition Live Now!</div>
+      <div class="ca-sub" id="caName">Flash Addition Challenge</div>
+    </div>
+    <button class="btn btn-accent btn-sm" onclick="joinLiveComp()">Join Now →</button>
+  </div>
+
+  <!-- Quick Operations -->
+  <div class="sec-head">
+    <span class="sec-title">Operations</span>
+    <span class="sec-link" onclick="showPage('arena')">View All →</span>
+  </div>
+  <div class="ops-grid" id="homeOpsGrid"></div>
+
+  <!-- Leaderboard Preview -->
+  <div class="sec-head" style="margin-top:20px;">
+    <span class="sec-title">🏆 Today's Top</span>
+    <span class="sec-link" onclick="showPage('competition')">Full Board →</span>
+  </div>
+  <div id="homeLBStrip"></div>
+
+  <!-- Badges strip -->
+  <div class="sec-head" style="margin-top:20px;">
+    <span class="sec-title">🎖 Achievements</span>
+  </div>
+  <div class="badges-strip" id="badgesStrip"></div>
+
+  <div style="height:12px;"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: ARENA
+══════════════════════════════════ -->
+<section class="page" id="page-arena">
+<div class="page-scroll">
+  <div class="page-title-row">
+    <h1 class="page-title">Practice Arena</h1>
+    <p class="page-sub">Choose operation & start training</p>
+  </div>
+
+  <!-- Setup view -->
+  <div id="arenaSetup">
+    <div class="op-sel-grid" id="arenaOpsGrid"></div>
+    <div class="card settings-card" id="settingsCard">
+      <div class="card-head">⚙ Session Settings <span id="selOpLabel" class="sel-op-badge"></span></div>
+      <div class="s-grid">
+        <div class="field"><label>Min Value</label><input type="number" id="minV" value="1" min="0"></div>
+        <div class="field"><label>Max Value</label><input type="number" id="maxV" value="99"></div>
+        <div class="field"><label>Questions</label><input type="number" id="numQ" value="10" min="1" max="100"></div>
+        <div class="field"><label>Sec / Question</label><input type="number" id="tpq" value="30" min="5"></div>
+        <div class="field" id="fsField">
+          <label>Flash Speed: <span id="fsVal">1.0</span>s</label>
+          <input type="range" id="fspeed" min="0.1" max="3" step="0.1" value="1" oninput="document.getElementById('fsVal').textContent=parseFloat(this.value).toFixed(1)">
+        </div>
+        <div class="field" id="frField">
+          <label>Nums / Flash</label>
+          <input type="number" id="frow" value="5" min="2" max="20">
+        </div>
+        <div class="field">
+          <label>Difficulty</label>
+          <select id="diffSel"><option value="easy">🟢 Easy</option><option value="med" selected>🟡 Medium</option><option value="hard">🔴 Hard</option></select>
+        </div>
+      </div>
+      <div class="settings-btn-row">
+        <button class="btn btn-accent" onclick="startArena()">▶ Start Session</button>
+        <button class="btn btn-ghost btn-sm" onclick="randomOp()">🎲 Random</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz view -->
+  <div id="quizSection" class="hidden">
+    <div class="quiz-stats-bar card">
+      <div class="qst"><div class="qv" id="qNum">1/10</div><div class="qk">Question</div></div>
+      <div class="timer-ring-wrap" id="timerRingWrap">
+        <svg width="64" height="64" viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-fg" cx="32" cy="32" r="27" id="trCircle" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg>
+        <div class="tr-num" id="trNum">30</div>
+      </div>
+      <div class="qst"><div class="qv accent" id="qScore">0</div><div class="qk">Score</div></div>
+      <div class="qst"><div class="qv green" id="qOk">0</div><div class="qk">✓</div></div>
+      <div class="qst"><div class="qv red" id="qBad">0</div><div class="qk">✗</div></div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+    <!-- Regular question -->
+    <div id="regMode">
+      <div class="card q-card">
+        <div class="q-cat" id="qCat">QUESTION 1</div>
+        <div class="q-display" id="qDisplay">12 + 34 = ?</div>
+      </div>
+      <div class="ans-section">
+        <input type="number" class="ans-inp" id="qAns" placeholder="Your answer…" onkeydown="if(event.key==='Enter')submitAns()">
+        <div class="feedback" id="qFb"></div>
+        <div class="btn-row">
+          <button class="btn btn-accent" onclick="submitAns()">Submit ↩</button>
+          <button class="btn btn-ghost btn-sm" onclick="skipQ()">Skip →</button>
+          <button class="btn btn-ghost btn-sm" onclick="backToArenaSetup()">✕ Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flash question -->
+    <div id="flashMode" class="hidden">
+      <div class="card q-card">
+        <div class="q-cat">FLASH ANZAN</div>
+        <div class="flash-num" id="flashNum">—</div>
+        <div class="flash-progress" id="flashProgress"></div>
+      </div>
+      <div class="ans-section" id="flashAnsSection" style="display:none">
+        <input type="number" class="ans-inp" id="flashAns" placeholder="Total?" onkeydown="if(event.key==='Enter')submitFlash()">
+        <div class="feedback" id="flashFb"></div>
+        <button class="btn btn-accent" onclick="submitFlash()">Submit ↩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results view -->
+  <div id="resultSection" class="hidden">
+    <div class="card result-card">
+      <div class="res-emoji" id="resEmoji">🎉</div>
+      <div class="res-pct" id="resPct">—</div>
+      <div class="res-grade" id="resGrade">—</div>
+      <div class="res-grid">
+        <div class="res-item"><div class="ri-v green" id="rOk">0</div><div class="ri-k">Correct</div></div>
+        <div class="res-item"><div class="ri-v red" id="rBad">0</div><div class="ri-k">Wrong</div></div>
+        <div class="res-item"><div class="ri-v" id="rTime">0s</div><div class="ri-k">Time</div></div>
+        <div class="res-item"><div class="ri-v" id="rAvg">0s</div><div class="ri-k">Avg/Q</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="retryArena()">🔄 Retry</button>
+        <button class="btn btn-ghost btn-sm" onclick="backToArenaSetup()">← Change</button>
+        <button class="btn btn-ghost btn-sm" onclick="shareScore()">📤 Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: COMPETITION
+══════════════════════════════════ -->
+<section class="page" id="page-competition">
+<div class="page-scroll">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">Competition</h1>
+      <p class="page-sub">Live daily challenges</p>
+    </div>
+    <div id="liveIndicator" class="live-badge">● LIVE</div>
+  </div>
+
+  <!-- Join widget -->
+  <div class="card join-widget" id="joinWidget">
+    <div class="card-head">🏁 Join Today's Challenge</div>
+    <div class="form-cols">
+      <div class="inp-g"><label>Your Name</label><input type="text" id="joinName" placeholder="Enter name"></div>
+      <div class="inp-g"><label>Birthdate</label><input type="date" id="joinDob"></div>
+      <div class="inp-g"><label>Challenge Type</label>
+        <select id="joinType">
+          <option value="addition">Flash Addition</option>
+          <option value="subtraction">Flash Subtraction</option>
+          <option value="multiplication">Multiplication Speed</option>
+          <option value="mixed">Mixed Challenge</option>
+          <option value="flash">Full Flash Anzan</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-accent" onclick="joinCompetition()" style="width:100%;justify-content:center;margin-top:12px;">🚀 Join Competition</button>
+  </div>
+
+  <!-- Active comp view -->
+  <div id="compGameView" class="hidden">
+    <div class="comp-hud card">
+      <div class="hud-item"><span class="hud-v accent" id="compScore">0</span><span class="hud-k">Score</span></div>
+      <div class="hud-center">
+        <div class="comp-timer-big" id="compTimerBig">10:00</div>
+        <div class="hud-k">Time Left</div>
+      </div>
+      <div class="hud-item"><span class="hud-v green" id="compAcc">100%</span><span class="hud-k">Accuracy</span></div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill accent-fill" id="compProg" style="width:100%"></div></div>
+    <div class="card q-card">
+      <div class="q-cat" id="compQCat">QUESTION 1</div>
+      <div class="q-display large" id="compQDisplay">—</div>
+    </div>
+    <div class="ans-section">
+      <input type="number" class="ans-inp" id="compAns" placeholder="Answer…" onkeydown="if(event.key==='Enter')submitCompAns()">
+      <div class="feedback" id="compFb"></div>
+      <div class="btn-row">
+        <button class="btn btn-accent" onclick="submitCompAns()">Submit ↩</button>
+        <button class="btn btn-ghost btn-sm" onclick="skipCompQ()">Skip →</button>
+      </div>
+    </div>
+    <div class="comp-stats-row">
+      <span>Q: <b id="compQNum">1</b></span>
+      <span>✓ <b id="compOk" class="green">0</b></span>
+      <span>✗ <b id="compBad" class="red">0</b></span>
+      <span>Streak: <b id="compStreak" class="accent">0</b></span>
+    </div>
+  </div>
+
+  <!-- Filter row -->
+  <div class="filter-row" id="lbFilters">
+    <button class="fbtn on" onclick="filterLB('all',this)">All</button>
+    <button class="fbtn" onclick="filterLB('addition',this)">Addition</button>
+    <button class="fbtn" onclick="filterLB('subtraction',this)">Subtraction</button>
+    <button class="fbtn" onclick="filterLB('multiplication',this)">Multiply</button>
+    <button class="fbtn" onclick="filterLB('flash',this)">Flash</button>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="card lb-card">
+    <div class="lb-head-row">
+      <div>#</div><div>Student</div><div>Score</div><div>Time</div><div>Acc</div>
+    </div>
+    <div id="lbBody"></div>
+  </div>
+
+  <!-- End screen -->
+  <div id="compEndScreen" class="hidden">
+    <div class="card comp-end-card">
+      <div class="end-title">🏆 Competition Over!</div>
+      <div class="podium" id="podium"></div>
+      <div id="endLBList"></div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-accent" onclick="resetCompView()">🔄 Play Again</button>
+        <button class="btn btn-ghost btn-sm" onclick="shareScore()">📤 Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: ABACUS
+══════════════════════════════════ -->
+<section class="page" id="page-abacus">
+<div class="page-scroll">
+  <div class="page-title-row">
+    <h1 class="page-title">Abacus Tool</h1>
+    <p class="page-sub">Interactive teaching tool</p>
+  </div>
+
+  <!-- Mode chips -->
+  <div class="mode-chips">
+    <button class="chip on" id="achip-free"  onclick="setAbMode('free')">🖐 Free</button>
+    <button class="chip"    id="achip-learn" onclick="setAbMode('learn')">📖 Learn</button>
+    <button class="chip"    id="achip-train" onclick="setAbMode('train')">🎯 Train</button>
+    <button class="chip"    id="achip-demo"  onclick="setAbMode('demo')">▶ Demo</button>
+  </div>
+
+  <!-- Guide panel -->
+  <div class="card guide-panel" id="guidePanel">
+    <div class="guide-row">
+      <div class="guide-icon">🧑‍🏫</div>
+      <div>
+        <div class="guide-title" id="guideTitle">Free Mode</div>
+        <div class="guide-step" id="guideStepLbl"></div>
+      </div>
+      <div id="guideBadge" style="margin-left:auto;"></div>
+    </div>
+    <div class="guide-msg" id="guideMsg">Click any bead to move it toward the middle bar to count it.</div>
+    <div class="step-dots" id="stepDots"></div>
+  </div>
+
+  <!-- Learn steps panel -->
+  <div class="card steps-panel hidden" id="stepsPanel">
+    <div class="step-item active-step" id="si0"><div class="sn" id="snum0">1</div><div><h4>Meet the Abacus</h4><p>13 rods, each = a place value. Rightmost = ones.</p></div></div>
+    <div class="step-item" id="si1"><div class="sn" id="snum1">2</div><div><h4>Middle Bar</h4><p>Divides heaven (×5) and earth (×1) beads.</p></div></div>
+    <div class="step-item" id="si2"><div class="sn" id="snum2">3</div><div><h4>Upper Bead = 5</h4><p>Move it DOWN toward bar. Try on rightmost rod!</p></div></div>
+    <div class="step-item" id="si3"><div class="sn" id="snum3">4</div><div><h4>Lower Beads = 1</h4><p>Move 3 lower beads UP. Value = 3.</p></div></div>
+    <div class="step-item" id="si4"><div class="sn" id="snum4">5</div><div><h4>Make 8 (5+3)</h4><p>Upper(5) + 3 lower = 8. Try it!</p></div></div>
+    <div class="step-item" id="si5"><div class="sn" id="snum5">6</div><div><h4>Tens Column</h4><p>2nd rod from right = tens. Move bead → +10!</p></div></div>
+  </div>
+
+  <!-- Training panel -->
+  <div class="card train-panel hidden" id="trainPanel">
+    <div class="train-hud">
+      <span class="ts">Score: <b id="tScore" class="accent">0</b></span>
+      <span class="ts">✓ <b id="tOk" class="green">0</b></span>
+      <span class="ts">✗ <b id="tBad" class="red">0</b></span>
+      <span class="ts">Q: <b id="tQN" class="gold">1</b>/10</span>
+    </div>
+    <div class="train-target">Set abacus to show:</div>
+    <div class="train-num" id="trainNum">—</div>
+    <div class="feedback" id="trainFb"></div>
+    <div class="btn-row">
+      <button class="btn btn-accent" onclick="checkTrainAns()">✓ Check</button>
+      <button class="btn btn-ghost btn-sm" onclick="showTrainHint()">💡 Hint</button>
+      <button class="btn btn-ghost btn-sm" onclick="nextTrainQ()">Skip →</button>
+    </div>
+  </div>
+
+  <!-- Value bar -->
+  <div class="card value-bar">
+    <div class="value-main">
+      <div class="value-num" id="abValue">0</div>
+      <div class="value-meta"><div>Current Value</div><div id="abValueWords" class="value-words"></div></div>
+    </div>
+    <div class="col-chips" id="colChips"></div>
+  </div>
+
+  <!-- Abacus column labels -->
+  <div class="col-labels-row" id="colLabelsRow"></div>
+
+  <!-- THE ABACUS -->
+  <div class="abacus-wrapper" id="abacusWrapper">
+    <div class="abacus-outer">
+      <div class="abacus-inner" id="abacusInner">
+        <div class="mid-bar" id="midBar"></div>
+        <div class="rods-cont" id="rodsCont"></div>
+      </div>
+    </div>
+    <div class="unit-dot-row"><span class="unit-dot"></span><span class="unit-label">ones</span></div>
+    <!-- Animated pointer -->
+    <div class="ab-pointer hidden" id="abPointer">
+      <div class="ap-label" id="apLabel">Click!</div>
+      <div class="ap-shaft"></div>
+      <div class="ap-head"></div>
+    </div>
+    <div class="ab-tooltip hidden" id="abTooltip"></div>
+  </div>
+
+  <!-- Abacus controls -->
+  <div class="abacus-controls">
+    <button class="btn btn-ghost" onclick="resetAbacus()">↺ Reset</button>
+    <button class="btn btn-ghost btn-sm" id="abNextStep" style="display:none" onclick="nextLearnStep()">Next Step →</button>
+    <button class="btn btn-gold" id="abDemoBtn" style="display:none" onclick="toggleAbDemo()">▶ Demo</button>
+    <button class="btn btn-ghost btn-sm" onclick="promptSetNumber()">Set #</button>
+    <button class="btn btn-ghost btn-sm" id="soundBtn" onclick="toggleSound()">🔊</button>
+  </div>
+
+  <!-- Quick set numbers -->
+  <div class="quick-nums">
+    <span class="qn-label">Quick:</span>
+    <button class="qnb" onclick="setAbNumber(1)">1</button>
+    <button class="qnb" onclick="setAbNumber(5)">5</button>
+    <button class="qnb" onclick="setAbNumber(9)">9</button>
+    <button class="qnb" onclick="setAbNumber(15)">15</button>
+    <button class="qnb" onclick="setAbNumber(45)">45</button>
+    <button class="qnb" onclick="setAbNumber(99)">99</button>
+    <button class="qnb" onclick="setAbNumber(123)">123</button>
+    <button class="qnb" onclick="setAbNumber(999)">999</button>
+    <button class="qnb" onclick="setAbNumber(1234)">1234</button>
+    <button class="qnb" onclick="setAbNumber(9999)">9999</button>
+  </div>
+
+  <!-- Parts legend -->
+  <div class="sec-head" style="margin-top:16px;"><span class="sec-title">Abacus Structure</span></div>
+  <div class="parts-grid">
+    <div class="part-card"><div class="part-dot wood"></div><div><b>Frame</b><p>Wooden outer structure</p></div></div>
+    <div class="part-card"><div class="part-dot midbar"></div><div><b>Middle Bar</b><p>Divides heaven & earth</p></div></div>
+    <div class="part-card"><div class="part-dot rod"></div><div><b>13 Rods</b><p>Place values ones→trillions</p></div></div>
+    <div class="part-card"><div class="part-dot upper"></div><div><b>Upper Bead</b><p>1 per rod = <b>5</b></p></div></div>
+    <div class="part-card"><div class="part-dot lower"></div><div><b>Lower Beads</b><p>4 per rod = <b>1 each</b></p></div></div>
+    <div class="part-card"><div class="part-dot unit"></div><div><b>Unit Pointer</b><p>Marks ones column</p></div></div>
+  </div>
+  <div style="height:12px;"></div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════
+     PAGE: DASHBOARD
+══════════════════════════════════ -->
+<section class="page" id="page-dashboard">
+<div class="page-scroll">
+  <div class="page-title-row">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">Your performance overview</p>
+  </div>
+
+  <!-- Profile card -->
+  <div class="card profile-card">
+    <div class="profile-avatar" id="profileAvatar">🧑</div>
+    <div class="profile-info">
+      <div class="profile-name" id="profileName">Champion</div>
+      <div class="profile-level" id="profileLevel">Beginner</div>
+      <div class="profile-joined">Joined: <span id="profileJoined">—</span></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="openModal('editProfileModal')">Edit</button>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="dash-grid">
+    <div class="card d-card"><h4>Total Score</h4><div class="d-val accent" id="dTotalScore">0</div><div class="d-chg up" id="dScoreChg">—</div></div>
+    <div class="card d-card"><h4>Questions</h4><div class="d-val" id="dTotalQ">0</div><div class="d-chg up">All time</div></div>
+    <div class="card d-card"><h4>Accuracy</h4><div class="d-val" id="dAcc">0%</div><div class="d-chg up" id="dAccChg">—</div></div>
+    <div class="card d-card"><h4>Competitions</h4><div class="d-val" id="dComps">0</div><div class="d-chg">Played</div></div>
+    <div class="card d-card"><h4>Best Rank</h4><div class="d-val gold" id="dBestRank">—</div><div class="d-chg">Competition</div></div>
+    <div class="card d-card"><h4>Streak</h4><div class="d-val" id="dStreak">0 🔥</div><div class="d-chg">Days</div></div>
+  </div>
+
+  <!-- Mini chart -->
+  <div class="card" style="padding:18px;margin-bottom:14px;">
+    <div class="card-head">📈 Score History (Last 7 Sessions)</div>
+    <div class="chart-wrap">
+      <canvas id="scoreChart" width="300" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div class="card" style="padding:18px;margin-bottom:14px;">
+    <div class="card-head">🎖 Achievement Badges</div>
+    <div class="badges-grid" id="dashBadges"></div>
+  </div>
+
+  <!-- Activity feed -->
+  <div class="card" style="padding:18px;margin-bottom:14px;">
+    <div class="card-head">📋 Recent Activity</div>
+    <ul class="activity-list" id="activityList"></ul>
+  </div>
+
+  <!-- Friends & Social -->
+  <div class="card" style="padding:18px;margin-bottom:14px;">
+    <div class="card-head">👥 Friends</div>
+    <div id="friendsList"></div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn btn-ghost btn-sm" onclick="openModal('addFriendModal')">+ Add Friend</button>
+      <button class="btn btn-ghost btn-sm" onclick="shareScore()">📤 Share Score</button>
+    </div>
+  </div>
+
+  <div style="height:12px;"></div>
+</div>
+</section>
+
+</div><!-- end app-body -->
+
+<!-- ═══════════════ BOTTOM NAV ═══════════════ -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-tab active" id="nt-home" onclick="showPage('home')">
+    <div class="nt-icon">🏠</div><span class="nt-label">Home</span>
+    <div class="nt-glow"></div>
+  </button>
+  <button class="nav-tab" id="nt-arena" onclick="showPage('arena')">
+    <div class="nt-icon">🎯</div><span class="nt-label">Arena</span>
+    <div class="nt-glow"></div>
+  </button>
+  <button class="nav-tab" id="nt-competition" onclick="showPage('competition')">
+    <div class="nt-icon">🏆</div><span class="nt-label">Compete</span>
+    <div class="nt-glow"></div>
+  </button>
+  <button class="nav-tab" id="nt-abacus" onclick="showPage('abacus')">
+    <div class="nt-icon">🧮</div><span class="nt-label">Abacus</span>
+    <div class="nt-glow"></div>
+  </button>
+  <button class="nav-tab" id="nt-dashboard" onclick="showPage('dashboard')">
+    <div class="nt-icon">📊</div><span class="nt-label">Dashboard</span>
+    <div class="nt-glow"></div>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════
+     MODALS
+═══════════════════════════════════ -->
+
+<!-- Register Modal -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('regModal')">✕</button>
+    <h2 class="modal-title">Join Abacus4You</h2>
+    <p class="modal-sub">Create your free account</p>
+    <div class="form-col">
+      <div class="inp-g"><label>Full Name</label><input type="text" id="rName" placeholder="Your name"></div>
+      <div class="inp-g"><label>Level</label>
+        <select id="rLevel">
+          <option>Level 1 — Beginner</option><option>Level 2 — Elementary</option>
+          <option>Level 3 — Intermediate</option><option>Level 4 — Advanced</option>
+          <option>Level 5 — Expert</option>
+        </select>
+      </div>
+      <div class="inp-g"><label>Email (optional)</label><input type="email" id="rEmail" placeholder="you@email.com"></div>
+      <div class="inp-g"><label>Birthdate</label><input type="date" id="rDob"></div>
+      <button class="btn btn-accent full-w" onclick="doRegister()">Create Account ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('adminLoginModal')">✕</button>
+    <h2 class="modal-title">🔐 Admin Access</h2>
+    <p class="modal-sub">Enter admin credentials</p>
+    <div class="form-col">
+      <div class="inp-g"><label>Mobile / User ID</label><input type="text" id="adminUser" placeholder="Admin ID"></div>
+      <div class="inp-g"><label>Password / MPIN</label><input type="password" id="adminPass" placeholder="••••••"></div>
+      <button class="btn btn-accent full-w" onclick="doAdminLogin()">Login →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Developer Login Modal -->
+<div class="modal-overlay" id="devLoginModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('devLoginModal')">✕</button>
+    <h2 class="modal-title">💼 Developer Panel</h2>
+    <p class="modal-sub">SaaS multi-client management</p>
+    <div class="form-col">
+      <div class="inp-g"><label>Developer ID</label><input type="text" id="devUser" placeholder="DEV-ID"></div>
+      <div class="inp-g"><label>MPIN</label><input type="password" id="devPin" placeholder="6-digit MPIN" maxlength="6"></div>
+      <button class="btn btn-accent full-w" onclick="doDevLogin()">Access Developer Panel →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('editProfileModal')">✕</button>
+    <h2 class="modal-title">Edit Profile</h2>
+    <div class="form-col">
+      <div class="inp-g"><label>Name</label><input type="text" id="epName" placeholder="Name"></div>
+      <div class="inp-g"><label>Avatar</label>
+        <div class="avatar-picker" id="avatarPicker"></div>
+      </div>
+      <button class="btn btn-accent full-w" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Friend Modal -->
+<div class="modal-overlay" id="addFriendModal">
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('addFriendModal')">✕</button>
+    <h2 class="modal-title">Add Friend</h2>
+    <div class="form-col">
+      <div class="inp-g"><label>Friend's Name / ID</label><input type="text" id="friendInput" placeholder="Enter name or ID"></div>
+      <button class="btn btn-accent full-w" onclick="addFriend()">Add Friend</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel (full) -->
+<div class="modal-overlay" id="adminPanelModal">
+  <div class="modal-sheet admin-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('adminPanelModal')">✕</button>
+    <h2 class="modal-title">⚙ Admin Panel</h2>
+    <div class="admin-tabs">
+      <button class="atab on" onclick="showAdminTab('students',this)">Students</button>
+      <button class="atab" onclick="showAdminTab('competitions',this)">Competitions</button>
+      <button class="atab" onclick="showAdminTab('settings',this)">Settings</button>
+      <button class="atab" onclick="openModal('devLoginModal')">Dev →</button>
+    </div>
+
+    <!-- Students tab -->
+    <div class="atab-content" id="atab-students">
+      <div class="admin-search-row">
+        <input type="text" placeholder="🔍 Search…" id="studentSearch" oninput="filterStudents(this.value)" class="search-inp">
+        <button class="btn btn-accent btn-sm" onclick="openModal('regModal')">+ Add</button>
+      </div>
+      <div id="adminStudentList"></div>
+    </div>
+
+    <!-- Competitions tab -->
+    <div class="atab-content hidden" id="atab-competitions">
+      <div class="card" style="padding:16px;margin-bottom:12px;">
+        <div class="card-head">Create Competition</div>
+        <div class="form-col">
+          <div class="inp-g"><label>Competition Name</label><input type="text" id="compName" placeholder="e.g. Flash Addition Cup"></div>
+          <div class="inp-g"><label>Duration (minutes)</label><input type="number" id="compDur" value="10" min="1" max="60"></div>
+          <div class="inp-g"><label>Difficulty</label>
+            <select id="compDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+          </div>
+          <div class="inp-g"><label>Type</label>
+            <select id="compType"><option value="addition">Flash Addition</option><option value="subtraction">Subtraction</option><option value="multiplication">Multiplication</option><option value="mixed">Mixed</option><option value="flash">Flash Anzan</option></select>
+          </div>
+        </div>
+        <button class="btn btn-accent" style="margin-top:12px;width:100%;" onclick="adminCreateComp()">🚀 Start Competition</button>
+      </div>
+      <div id="adminCompList"></div>
+    </div>
+
+    <!-- Settings tab -->
+    <div class="atab-content hidden" id="atab-settings">
+      <div class="card" style="padding:16px;margin-bottom:12px;">
+        <div class="card-head">🎨 Branding</div>
+        <div class="form-col">
+          <div class="inp-g"><label>App Name</label><input type="text" id="brandName" value="Abacus4You"></div>
+          <div class="inp-g"><label>Tagline</label><input type="text" id="brandTagline" value="Math Mastery Platform"></div>
+          <div class="inp-g"><label>Accent Color</label><input type="color" id="brandColor" value="#2ee8c4" oninput="previewColor(this.value)"></div>
+        </div>
+        <button class="btn btn-accent" style="margin-top:12px;" onclick="applyBranding()">Apply Branding</button>
+      </div>
+      <div class="card" style="padding:16px;">
+        <div class="card-head">🔗 Google Sheets Integration</div>
+        <div class="form-col">
+          <div class="inp-g"><label>Sheet ID</label><input type="text" id="sheetId" placeholder="Sheet ID from URL"></div>
+          <div class="inp-g"><label>Webhook URL</label><input type="text" id="webhookUrl" placeholder="Apps Script URL"></div>
+          <button class="btn btn-accent btn-sm" style="margin-top:8px;" onclick="testWebhook()">Test Connection</button>
+        </div>
+        <pre class="code-block">// Google Apps Script (Code.gs)
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  const sh = SpreadsheetApp
+    .openById(SHEET_ID)
+    .getSheetByName('Scores');
+  sh.appendRow([new Date(),d.name,
+    d.score,d.accuracy,d.type,d.time]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ok:true}))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Developer Panel -->
+<div class="modal-overlay" id="devPanelModal">
+  <div class="modal-sheet admin-sheet">
+    <div class="sheet-handle"></div>
+    <button class="modal-close" onclick="closeModal('devPanelModal')">✕</button>
+    <h2 class="modal-title">💼 Developer Panel</h2>
+    <div class="dev-tabs">
+      <button class="atab on" onclick="showDevTab('clients',this)">Clients</button>
+      <button class="atab" onclick="showDevTab('create',this)">New Client</button>
+      <button class="atab" onclick="showDevTab('analytics',this)">Analytics</button>
+    </div>
+    <div class="atab-content" id="dtab-clients">
+      <div id="clientList"></div>
+    </div>
+    <div class="atab-content hidden" id="dtab-create">
+      <div class="card" style="padding:16px;">
+        <div class="card-head">Create New Client</div>
+        <div class="form-col">
+          <div class="inp-g"><label>Institute Name</label><input type="text" id="clientName" placeholder="e.g. Star Abacus Academy"></div>
+          <div class="inp-g"><label>Domain / Subdomain</label><input type="text" id="clientDomain" placeholder="e.g. star.abacus4you.com"></div>
+          <div class="inp-g"><label>Admin Mobile</label><input type="tel" id="clientMobile" placeholder="10-digit number"></div>
+          <div class="inp-g"><label>Accent Color</label><input type="color" id="clientColor" value="#2ee8c4"></div>
+        </div>
+        <button class="btn btn-accent" style="margin-top:12px;width:100%;" onclick="createClient()">Create Client</button>
+      </div>
+    </div>
+    <div class="atab-content hidden" id="dtab-analytics">
+      <div class="card" style="padding:16px;">
+        <div class="card-head">Platform Analytics</div>
+        <div class="dev-stats-grid" id="devStats"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"><span id="toastIc"></span><span id="toastTx"></span></div>
+
+<!-- Confetti canvas -->
+<canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
